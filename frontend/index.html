@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileAnalyser RAG — AI-Powered Document Intelligence</title>
+  <meta name="description" content="Enterprise AI document intelligence platform. Combines structured SQL incident data with unstructured PDF evidence. Get answers with traceable citations and confidence scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ═══ SIDEBAR ════════════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">FileAnalyser</span>
+        <span class="brand-sub">RAG · Document Intelligence</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Workspace</div>
+
+      <button class="nav-item active" data-tab="upload" id="nav-upload">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span>Data Ingestion</span>
+      </button>
+
+      <button class="nav-item" data-tab="chunks" id="nav-chunks">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Knowledge Base</span>
+      </button>
+
+      <div class="nav-section-label" style="margin-top:8px">Intelligence</div>
+
+      <button class="nav-item" data-tab="ask" id="nav-ask">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Ask AI</span>
+        <span class="nav-badge">RAG</span>
+      </button>
+
+      <div class="nav-section-label" style="margin-top:8px">Records</div>
+
+      <button class="nav-item" data-tab="incidents" id="nav-incidents">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>Incidents</span>
+      </button>
+
+      <div class="nav-section-label" style="margin-top:8px">Presentation</div>
+
+      <button class="nav-item" data-tab="about" id="nav-about">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/><path d="M9 21H7a2 2 0 0 1-2-2v-1"/><path d="M15 21h2a2 2 0 0 0 2-2v-1"/>
+        </svg>
+        <span>Architecture</span>
+        <span class="nav-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">DEMO</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="health-indicator" id="healthIndicator">
+        <span class="health-dot" id="healthDot"></span>
+        <span id="healthText">Checking...</span>
+      </div>
+      <a href="/docs" target="_blank" class="swagger-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        API Reference
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN CONTENT ═══════════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── UPLOAD TAB ──────────────────────────────────────────────────────── -->
+    <section class="tab-panel active" id="tab-upload">
+      <div class="page-header page-header-row">
+        <div>
+          <h1>Data Ingestion</h1>
+          <p class="page-subtitle">Upload PDF policy documents and incident CSV files to build your knowledge base</p>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <!-- PDF Upload -->
+        <div class="upload-card" id="pdfUploadCard">
+          <div class="upload-zone" id="pdfDropZone">
+            <div class="upload-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <h3>PDF Document</h3>
+            <p>Drop file here or click to browse</p>
+            <p class="upload-hint">Policy documents, handbooks, runbooks</p>
+            <input type="file" id="pdfFileInput" accept=".pdf" class="file-input" />
+            <button class="btn btn-primary" id="pdfBrowseBtn" style="margin-top:8px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Choose File
+            </button>
+          </div>
+          <div class="upload-progress hidden" id="pdfProgress">
+            <div class="progress-bar"><div class="progress-fill" id="pdfProgressFill"></div></div>
+            <p class="progress-text" id="pdfProgressText">Extracting text and generating embeddings...</p>
+          </div>
+          <div class="upload-result hidden" id="pdfResult"></div>
+        </div>
+
+        <!-- CSV Upload -->
+        <div class="upload-card" id="csvUploadCard">
+          <div class="upload-zone" id="csvDropZone">
+            <div class="upload-icon csv-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/>
+              </svg>
+            </div>
+            <h3>Incidents CSV</h3>
+            <p>Drop file here or click to browse</p>
+            <p class="upload-hint">severity, title, ack_time_mins, resolve_time_mins</p>
+            <input type="file" id="csvFileInput" accept=".csv" class="file-input" />
+            <button class="btn btn-secondary" id="csvBrowseBtn" style="margin-top:8px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Choose File
+            </button>
+          </div>
+          <div class="upload-progress hidden" id="csvProgress">
+            <div class="progress-bar"><div class="progress-fill" id="csvProgressFill"></div></div>
+            <p class="progress-text" id="csvProgressText">Parsing and importing rows...</p>
+          </div>
+          <div class="upload-result hidden" id="csvResult"></div>
+        </div>
+      </div>
+
+      <!-- Ingest History -->
+      <div class="card mt-32">
+        <div class="card-header">
+          <h2>Ingestion History</h2>
+          <button class="btn btn-ghost btn-sm" id="refreshHistory">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="ingestHistory"><p class="empty-state">No ingestion history yet. Upload your first document above.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── KNOWLEDGE BASE TAB ──────────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-chunks">
+      <div class="page-header">
+        <h1>Knowledge Base</h1>
+        <p class="page-subtitle">Browse and search the vector-indexed text chunks extracted from your PDF documents</p>
+      </div>
+
+      <div class="search-bar-container">
+        <div class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="chunkSearch" placeholder="Semantic search across all chunks…" />
+          <select id="chunkSourceFilter" class="select-input" style="max-width:200px;flex-shrink:0">
+            <option value="">All documents</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="chunkSearchBtn">Search</button>
+        </div>
+      </div>
+
+      <div class="chunks-stats" id="chunksStats"></div>
+      <div class="chunks-grid" id="chunksGrid">
+        <p class="empty-state">Upload a PDF document to see extracted text chunks here.</p>
+      </div>
+      <div class="pagination" id="chunkPagination"></div>
+    </section>
+
+    <!-- ─── ASK TAB ──────────────────────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-ask">
+      <div class="page-header">
+        <h1>Ask AI</h1>
+        <p class="page-subtitle">Query your knowledge base — combines PDF policy evidence with live SQL metrics, returning cited answers with confidence scoring</p>
+      </div>
+
+      <!-- Question Input -->
+      <div class="ask-input-container">
+        <div class="question-area">
+          <textarea id="questionInput" placeholder="Ask a question...  e.g. 'What is the target acknowledgement time for sev-1 per policy, and did we meet it last week?'" rows="3"></textarea>
+          <div class="ask-actions">
+            <div class="demo-questions">
+              <span class="demo-label">Try:</span>
+              <button class="demo-btn" id="demoQ1">📋 SLA Demo</button>
+              <button class="demo-btn" id="demoQ2">🛡️ Safety Test</button>
+              <button class="demo-btn" id="demoQ3">📊 SQL Metrics</button>
+            </div>
+            <button class="btn btn-primary btn-lg" id="askBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Run Query
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-state hidden" id="askLoading">
+        <div class="loading-spinner"></div>
+        <p>Processing your question…</p>
+        <p class="loading-sub">normalise → safety → SQL → vector search → AI generation</p>
+      </div>
+
+      <!-- Results -->
+      <div id="askResults" class="hidden">
+
+        <!-- Refused Banner -->
+        <div class="refusal-banner hidden" id="refusalBanner">
+          <div class="refusal-icon">🛡️</div>
+          <div>
+            <h3>Request Refused</h3>
+            <p id="refusalReason"></p>
+          </div>
+        </div>
+
+        <!-- Answer Card -->
+        <div class="answer-card" id="answerCard">
+          <div class="answer-header">
+            <h2>AI Answer</h2>
+            <div class="confidence-badge" id="confidenceBadge"></div>
+          </div>
+          <div class="answer-body" id="answerBody"></div>
+        </div>
+
+        <!-- Two-Column: SQL Context + Citations -->
+        <div class="evidence-grid">
+
+          <!-- SQL Context -->
+          <div class="card" id="sqlCard">
+            <div class="card-header">
+              <h3>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                SQL Context
+              </h3>
+            </div>
+            <div id="sqlContent" class="sql-content"></div>
+          </div>
+
+          <!-- Citations -->
+          <div class="card">
+            <div class="card-header">
+              <h3>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Citations
+              </h3>
+            </div>
+            <div id="citationsContent" class="citations-list"></div>
+          </div>
+        </div>
+
+        <!-- Retrieved Chunks -->
+        <div class="card" id="chunksCard">
+          <div class="card-header">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Retrieved Evidence
+            </h3>
+            <span class="chunk-count" id="chunkCount"></span>
+          </div>
+          <div id="retrievedChunks" class="retrieved-chunks"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── INCIDENTS TAB ────────────────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-incidents">
+      <div class="page-header page-header-row">
+        <div>
+          <h1>Incident Records</h1>
+          <p class="page-subtitle">Structured incident database — queryable via SQL and searchable via vector similarity</p>
+        </div>
+      </div>
+
+      <div class="table-controls">
+        <div class="filter-group">
+          <select id="filterSeverity" class="select-input">
+            <option value="">All Severities</option>
+            <option value="SEV-1">SEV-1 · Critical</option>
+            <option value="SEV-2">SEV-2 · High</option>
+            <option value="SEV-3">SEV-3 · Medium</option>
+            <option value="SEV-4">SEV-4 · Low</option>
+          </select>
+          <select id="filterStatus" class="select-input">
+            <option value="">All Statuses</option>
+            <option value="OPEN">Open</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="CLOSED">Closed</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="applyFilters">Apply</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="createIncidentBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Incident
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table" id="incidentsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Severity</th>
+              <th>Title</th>
+              <th>Ack Time</th>
+              <th>Resolve Time</th>
+              <th>Engineer</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="incidentsBody">
+            <tr><td colspan="9" class="empty-state">Loading incidents...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="incidentsPagination"></div>
+    </section>
+
+    <!-- ─── ARCHITECTURE TAB ────────────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-about">
+      <div class="page-header page-header-row">
+        <div>
+          <h1>Architecture &amp; Technical Overview</h1>
+          <p class="page-subtitle">End-to-end RAG system — structured SQL + unstructured PDF retrieval with cited AI answers</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)">FileAnalyser RAG</span>
+          <span style="background:linear-gradient(135deg,var(--brand-from),var(--brand-to));color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px">v1.0</span>
+        </div>
+      </div>
+
+      <!-- ── System Architecture Diagram ──────────────────────────────────── -->
+      <div class="arch-diagram-card">
+        <div class="arch-diagram-title">System Architecture</div>
+        <div class="arch-diagram">
+
+          <!-- Row 1: Inputs -->
+          <div class="arch-row">
+            <div class="arch-node input-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="arch-node-label">PDF Documents</div>
+              <div class="arch-node-sub">Policy, Handbooks, Runbooks</div>
+            </div>
+            <div class="arch-node input-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              </div>
+              <div class="arch-node-label">Incident CSV</div>
+              <div class="arch-node-sub">severity, ack_time, resolve_time</div>
+            </div>
+            <div class="arch-node input-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="arch-node-label">User Question</div>
+              <div class="arch-node-sub">Natural language query</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows-row">
+            <div class="arch-arrow-down"></div>
+            <div class="arch-arrow-down"></div>
+            <div class="arch-arrow-down"></div>
+          </div>
+
+          <!-- Row 2: Processing -->
+          <div class="arch-row">
+            <div class="arch-node process-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#7c3aed,#6366f1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="arch-node-label">PDF Pipeline</div>
+              <div class="arch-node-sub">PyMuPDF → chunks → MiniLM embed</div>
+            </div>
+            <div class="arch-node process-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div class="arch-node-label">CSV Pipeline</div>
+              <div class="arch-node-sub">pandas → validate → MySQL insert</div>
+            </div>
+            <div class="arch-node process-node" style="border-color:rgba(245,158,11,0.4)">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="arch-node-label">Lexicon + Safety</div>
+              <div class="arch-node-sub">normalise → guard → route</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows-row">
+            <div class="arch-arrow-down"></div>
+            <div class="arch-arrow-down"></div>
+            <div class="arch-arrow-down"></div>
+          </div>
+
+          <!-- Row 3: Storage -->
+          <div class="arch-row">
+            <div class="arch-node storage-node" style="grid-column:1/3">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#1e40af,#3b82f6)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div>
+                <div class="arch-node-label">MySQL Database</div>
+                <div class="arch-node-sub">raw_documents · doc_chunks (384-dim vectors as JSON) · incidents · ingest_log</div>
+              </div>
+            </div>
+            <div class="arch-node storage-node" style="border-color:rgba(245,158,11,0.4)">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="arch-node-label">RAG Router</div>
+              <div class="arch-node-sub">intent detect → SQL + vector</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows-row" style="justify-content:flex-end;padding-right:calc(33% - 10px)">
+            <div class="arch-arrow-down"></div>
+          </div>
+
+          <!-- Row 4: Retrieval -->
+          <div class="arch-row">
+            <div class="arch-node retrieval-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#059669,#10b981)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="arch-node-label">Vector Search</div>
+              <div class="arch-node-sub">cosine similarity, top-K chunks</div>
+            </div>
+            <div class="arch-node retrieval-node">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="arch-node-label">SQL Query</div>
+              <div class="arch-node-sub">avg/count/SLA compliance</div>
+            </div>
+            <div class="arch-node retrieval-node" style="border-color:rgba(99,102,241,0.5)">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div class="arch-node-label">Gemini 1.5 Flash</div>
+              <div class="arch-node-sub">LLM synthesis + citations</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows-row">
+            <div style="flex:1;display:flex;align-items:center;justify-content:center">
+              <div style="height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--brand-from),var(--brand-to),transparent)"></div>
+            </div>
+          </div>
+
+          <!-- Row 5: Output -->
+          <div class="arch-row" style="justify-content:center">
+            <div class="arch-node output-node" style="width:100%;max-width:500px">
+              <div class="arch-node-icon" style="background:linear-gradient(135deg,var(--brand-from),var(--brand-to))">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <div class="arch-node-label">Final Answer</div>
+                <div class="arch-node-sub">Answer + citations (doc/page/para) + confidence score + SQL result + refused/safe flag</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Two column: RAG Pipeline + Tech Stack ──────────────────────────── -->
+      <div class="about-grid-2" style="margin-top:24px">
+
+        <!-- RAG Pipeline Steps -->
+        <div class="card">
+          <div class="card-header">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              RAG Pipeline — Ask Flow
+            </h3>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipeline-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <div class="step-title">Query Normalisation</div>
+                <div class="step-desc">domain_lexicon.json maps aliases → canonical terms. "p1 ack" → "SEV-1 acknowledge". ~50 aliases across 6 categories.</div>
+                <div class="step-tech">lexicon.py · regex whole-word replacement</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <div class="step-title">Safety Guard</div>
+                <div class="step-desc">Pattern-match against blocklist of harmful intent. Refuses PII exfiltration, prompt injection, credential requests before any retrieval runs.</div>
+                <div class="step-tech">safety.py · regex + keyword patterns</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <div class="step-title">SQL Context</div>
+                <div class="step-desc">Intent detection triggers structured query. Computes avg ack time, SLA compliance %, incident count per severity within a rolling time window.</div>
+                <div class="step-tech">sql_search.py · SQLAlchemy · MySQL</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <div class="step-title">Vector Retrieval</div>
+                <div class="step-desc">Query embedded to 384-dim vector. Cosine similarity computed against all stored chunk embeddings. Top-K chunks returned with scores 0.0–1.0.</div>
+                <div class="step-tech">all-MiniLM-L6-v2 · numpy cosine · doc_chunks</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">05</div>
+              <div class="step-body">
+                <div class="step-title">LLM Synthesis</div>
+                <div class="step-desc">SQL result + top chunks assembled into structured prompt. Gemini 1.5 Flash generates answer, extracts citations, assigns confidence 0–100.</div>
+                <div class="step-tech">Gemini 1.5 Flash · answer_chain.py</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">06</div>
+              <div class="step-body">
+                <div class="step-title">Structured Response</div>
+                <div class="step-desc">AskResponse schema: answer + citations (source/page/para/excerpt/score) + sql_context (query/result/params) + retrieved_chunks + confidence + model_used.</div>
+                <div class="step-tech">schemas.py · FastAPI · Pydantic v2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="card">
+          <div class="card-header">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Tech Stack
+            </h3>
+          </div>
+          <div class="tech-stack-list">
+
+            <div class="tech-category">
+              <div class="tech-cat-label">Backend Framework</div>
+              <div class="tech-items">
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#009688"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">FastAPI <span class="tech-ver">0.115</span></div>
+                    <div class="tech-role">REST API, Swagger UI, Pydantic v2 validation, CORS, static file serving</div>
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#49b5e7"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">Uvicorn <span class="tech-ver">ASGI</span></div>
+                    <div class="tech-role">Production-grade async server with --reload hot-swap</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-category">
+              <div class="tech-cat-label">AI / ML</div>
+              <div class="tech-items">
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#6366f1"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">all-MiniLM-L6-v2 <span class="tech-ver">384-dim</span></div>
+                    <div class="tech-role">Local sentence embeddings via sentence-transformers. Free, no API, runs CPU-only</div>
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#4285F4"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">Gemini 1.5 Flash <span class="tech-ver">Google</span></div>
+                    <div class="tech-role">LLM answer generation only — not used for embeddings</div>
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#ee4c2c"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">PyTorch <span class="tech-ver">CPU</span></div>
+                    <div class="tech-role">Inference backend for sentence-transformers model</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-category">
+              <div class="tech-cat-label">Database</div>
+              <div class="tech-items">
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#00758f"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">MySQL 8.0 <span class="tech-ver">relational</span></div>
+                    <div class="tech-role">4 tables: raw_documents, doc_chunks (JSON vectors), incidents, ingest_log</div>
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#cc2927"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">SQLAlchemy <span class="tech-ver">2.0 ORM</span></div>
+                    <div class="tech-role">ORM models + raw SQL for vector retrieval and SLA metrics</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-category">
+              <div class="tech-cat-label">Document Processing</div>
+              <div class="tech-items">
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#ff6f00"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">PyMuPDF (fitz) <span class="tech-ver">1.25</span></div>
+                    <div class="tech-role">PDF text extraction, page-by-page, paragraph splitting</div>
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#150458"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">pandas <span class="tech-ver">2.2</span></div>
+                    <div class="tech-role">CSV ingestion, validation, type coercion</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-category">
+              <div class="tech-cat-label">Frontend</div>
+              <div class="tech-items">
+                <div class="tech-item">
+                  <div class="tech-dot" style="background:#f59e0b"></div>
+                  <div class="tech-item-body">
+                    <div class="tech-name">Vanilla HTML/CSS/JS <span class="tech-ver">no framework</span></div>
+                    <div class="tech-role">Served by FastAPI StaticFiles. Dark glassmorphism design system, Inter + JetBrains Mono fonts</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Key Concepts ───────────────────────────────────────────────────── -->
+      <div style="margin-top:24px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px">Key Concepts</div>
+        <div class="concepts-grid">
+          <div class="concept-card">
+            <div class="concept-icon" style="color:#6366f1">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div class="concept-title">RAG</div>
+            <div class="concept-desc">Retrieval-Augmented Generation — LLM answers are grounded in retrieved evidence, not hallucinated from training data alone.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon" style="color:#06b6d4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="concept-title">Vector Embeddings</div>
+            <div class="concept-desc">Text converted to 384-float vectors. Semantically similar text has similar vectors — "p1 ack" is close to "SEV-1 acknowledgement" in vector space.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon" style="color:#10b981">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="concept-title">Cosine Similarity</div>
+            <div class="concept-desc">Measures the angle between two vectors. Score 1.0 = identical meaning. Used to rank chunks by relevance to the query without keyword matching.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon" style="color:#f59e0b">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="concept-title">Hybrid Retrieval</div>
+            <div class="concept-desc">Combines structured SQL (precise metrics: avg ack time, SLA%) with unstructured semantic search (policy text). Neither alone is sufficient.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon" style="color:#ef4444">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="concept-title">Safe Refusals</div>
+            <div class="concept-desc">Queries for PII, credentials, prompt injection, or privilege escalation are blocked before any retrieval. Refusal reason is returned in the response.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon" style="color:#a78bfa">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="concept-title">Traceable Citations</div>
+            <div class="concept-desc">Every answer links to the exact source document, page number, paragraph index, and excerpt text — auditable evidence, not a black box.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Data Model ─────────────────────────────────────────────────────── -->
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">
+          <h3>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Database Schema
+          </h3>
+        </div>
+        <div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+
+          <div class="schema-table">
+            <div class="schema-table-name">raw_documents</div>
+            <div class="schema-fields">
+              <div class="schema-field"><span class="field-pk">PK</span> id</div>
+              <div class="schema-field"><span class="field-col">·</span> filename</div>
+              <div class="schema-field"><span class="field-col">·</span> file_type (pdf/csv)</div>
+              <div class="schema-field"><span class="field-col">·</span> file_size_bytes</div>
+              <div class="schema-field"><span class="field-col">·</span> page_count</div>
+              <div class="schema-field"><span class="field-col">·</span> status</div>
+            </div>
+          </div>
+
+          <div class="schema-table" style="border-color:rgba(99,102,241,0.4)">
+            <div class="schema-table-name" style="color:var(--accent-purple)">doc_chunks ★</div>
+            <div class="schema-fields">
+              <div class="schema-field"><span class="field-pk">PK</span> id</div>
+              <div class="schema-field"><span class="field-fk">FK</span> doc_id</div>
+              <div class="schema-field"><span class="field-col">·</span> source, page, para_index</div>
+              <div class="schema-field"><span class="field-col">·</span> text (TEXT)</div>
+              <div class="schema-field"><span class="field-col" style="color:var(--accent-green)">★</span> embedding (JSON 384-float)</div>
+              <div class="schema-field"><span class="field-col">·</span> embedded_at</div>
+            </div>
+          </div>
+
+          <div class="schema-table">
+            <div class="schema-table-name">incidents</div>
+            <div class="schema-fields">
+              <div class="schema-field"><span class="field-pk">PK</span> id</div>
+              <div class="schema-field"><span class="field-col">·</span> severity (ENUM SEV-1..4)</div>
+              <div class="schema-field"><span class="field-col">·</span> title</div>
+              <div class="schema-field"><span class="field-col">·</span> ack_time_mins (FLOAT)</div>
+              <div class="schema-field"><span class="field-col">·</span> resolve_time_mins</div>
+              <div class="schema-field"><span class="field-col">·</span> status (OPEN/RESOLVED/CLOSED)</div>
+            </div>
+          </div>
+
+          <div class="schema-table">
+            <div class="schema-table-name">ingest_log</div>
+            <div class="schema-fields">
+              <div class="schema-field"><span class="field-pk">PK</span> id</div>
+              <div class="schema-field"><span class="field-col">·</span> filename, file_type</div>
+              <div class="schema-field"><span class="field-col">·</span> status (success/error)</div>
+              <div class="schema-field"><span class="field-col">·</span> chunks_created</div>
+              <div class="schema-field"><span class="field-col">·</span> rows_imported</div>
+              <div class="schema-field"><span class="field-col">·</span> started_at, completed_at</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ═══ MODAL: Create / Edit Incident ══════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="incidentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Incident</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <form id="incidentForm" class="modal-form">
+        <input type="hidden" id="editIncidentId" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldSeverity">Severity *</label>
+            <select id="fieldSeverity" required class="select-input">
+              <option value="SEV-1">SEV-1 — Critical</option>
+              <option value="SEV-2">SEV-2 — High</option>
+              <option value="SEV-3" selected>SEV-3 — Medium</option>
+              <option value="SEV-4">SEV-4 — Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fieldStatus">Status *</label>
+            <select id="fieldStatus" required class="select-input">
+              <option value="OPEN" selected>Open</option>
+              <option value="RESOLVED">Resolved</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldTitle">Title *</label>
+          <input type="text" id="fieldTitle" placeholder="Short incident description" required class="text-input" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldAckTime">Ack Time (mins)</label>
+            <input type="number" id="fieldAckTime" placeholder="e.g. 12.5" step="0.1" min="0" class="text-input" />
+          </div>
+          <div class="form-group">
+            <label for="fieldResolveTime">Resolve Time (mins)</label>
+            <input type="number" id="fieldResolveTime" placeholder="e.g. 45.0" step="0.1" min="0" class="text-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldEngineer">On-Call Engineer</label>
+          <input type="text" id="fieldEngineer" placeholder="Engineer name" class="text-input" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveIncident">Save Incident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ DELETE CONFIRM MODAL ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Confirm Delete</h2>
+        <button class="modal-close" id="deleteModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);font-size:13px;line-height:1.6">
+          Are you sure you want to delete incident <strong id="deleteIncidentId" style="color:var(--accent-red)"></strong>?
+        </p>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:6px">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelDelete">Cancel</button>
+        <button class="btn btn-danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

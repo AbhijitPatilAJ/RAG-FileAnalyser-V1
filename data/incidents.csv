@@ -1,0 +1,31 @@
+id,created_at,severity,title,ack_time_mins,resolve_time_mins,on_call_engineer,status
+1,2026-06-19 08:12:00,SEV-1,Payment gateway timeout causing checkout failures,8.5,47.2,Alice Chen,CLOSED
+2,2026-06-19 11:34:00,SEV-2,Database replication lag exceeding threshold,22.1,180.5,Bob Martinez,CLOSED
+3,2026-06-19 14:55:00,SEV-3,Slow API response on /users endpoint,45.0,360.0,Carol Singh,CLOSED
+4,2026-06-19 16:20:00,SEV-4,Minor UI bug on settings page,120.0,720.0,David Kim,CLOSED
+5,2026-06-20 02:05:00,SEV-1,Complete authentication service outage,12.3,63.0,Alice Chen,CLOSED
+6,2026-06-20 09:44:00,SEV-2,Memory leak in session management,18.7,240.0,Evan Patel,CLOSED
+7,2026-06-20 13:10:00,SEV-3,Email notification delay exceeding 15 minutes,55.0,480.0,Bob Martinez,CLOSED
+8,2026-06-20 17:30:00,SEV-1,CDN failure causing 50% of static assets to 404,9.8,55.0,Alice Chen,CLOSED
+9,2026-06-21 01:15:00,SEV-2,Redis cache eviction rate abnormally high,25.4,150.0,Carol Singh,CLOSED
+10,2026-06-21 08:45:00,SEV-3,Scheduled report generation failing silently,67.0,300.0,David Kim,CLOSED
+11,2026-06-21 11:22:00,SEV-1,Database primary node failover — read-only mode,11.2,38.5,Evan Patel,CLOSED
+12,2026-06-21 15:40:00,SEV-2,Webhook delivery failures for 30% of events,28.9,210.0,Alice Chen,CLOSED
+13,2026-06-22 07:05:00,SEV-4,Outdated SSL certificate warning on dev endpoint,180.0,1440.0,Bob Martinez,CLOSED
+14,2026-06-22 10:30:00,SEV-3,Third-party analytics integration throwing 429 errors,40.0,180.0,Carol Singh,CLOSED
+15,2026-06-22 14:15:00,SEV-2,CPU spike on API cluster — 95% utilization,19.6,120.0,Evan Patel,CLOSED
+16,2026-06-22 18:50:00,SEV-1,Billing service unresponsive — transactions failing,7.2,42.0,Alice Chen,CLOSED
+17,2026-06-23 03:20:00,SEV-2,S3 bucket permissions misconfiguration — uploads blocked,31.0,90.0,David Kim,CLOSED
+18,2026-06-23 09:10:00,SEV-3,Search indexing job stalled for 4 hours,58.0,420.0,Bob Martinez,CLOSED
+19,2026-06-23 12:45:00,SEV-1,Real-time messaging service down — users cannot chat,13.7,71.0,Evan Patel,CLOSED
+20,2026-06-23 16:00:00,SEV-4,Broken link in onboarding email template,240.0,1080.0,Carol Singh,CLOSED
+21,2026-06-24 05:55:00,SEV-2,Kubernetes pod OOMKilled in production namespace,23.8,160.0,Alice Chen,CLOSED
+22,2026-06-24 10:20:00,SEV-3,API rate limiting misconfigured — legitimate users blocked,48.0,240.0,David Kim,CLOSED
+23,2026-06-24 13:35:00,SEV-1,Load balancer health check failing — 40% traffic drop,10.1,49.0,Evan Patel,CLOSED
+24,2026-06-24 17:10:00,SEV-2,Elasticsearch cluster yellow — one shard unassigned,26.5,180.0,Bob Martinez,CLOSED
+25,2026-06-25 02:40:00,SEV-3,SMTP relay hitting daily send limit prematurely,62.0,360.0,Carol Singh,CLOSED
+26,2026-06-25 08:15:00,SEV-1,Order processing queue backed up — 2000+ pending orders,14.9,88.0,Alice Chen,RESOLVED
+27,2026-06-25 11:50:00,SEV-2,Mobile app push notification delivery dropping to 60%,29.7,200.0,David Kim,RESOLVED
+28,2026-06-25 15:05:00,SEV-4,Incorrect timezone display in user dashboard,150.0,600.0,Evan Patel,OPEN
+29,2026-06-25 18:30:00,SEV-3,CI/CD pipeline intermittently failing on integration tests,72.0,480.0,Bob Martinez,OPEN
+30,2026-06-25 22:00:00,SEV-2,Anomalous login attempts detected — rate limiting triggered,16.4,0.0,Alice Chen,OPEN

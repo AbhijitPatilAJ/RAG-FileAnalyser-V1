@@ -1,0 +1,41 @@
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.tox/
+
+# ─── Virtual environment ────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env.local
+
+# ─── Environment / Secrets ─────────────────────────────────────────────────
+.env
+*.env
+!.env.example
+
+# ─── IDE ───────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Generated PDFs (regenerate with data/generate_pdfs.py) ───────────────
+data/*.pdf
+
+# ─── Logs ──────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── OS ────────────────────────────────────────────────────────────────────
+desktop.ini

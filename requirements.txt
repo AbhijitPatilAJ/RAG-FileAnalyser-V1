@@ -1,0 +1,37 @@
+# FileAnalyser RAG — Python Dependencies
+# Install with: pip install -r requirements.txt
+#
+# NOTE: All versions below have pre-built wheels for Python 3.10–3.13.
+# No C compilation required.
+
+# ── Web Framework ──────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.18         # Required for file upload in FastAPI
+
+# ── Database ───────────────────────────────────────────────
+sqlalchemy==2.0.36
+pymysql==1.1.1                   # MySQL driver for SQLAlchemy
+cryptography==43.0.3             # Required by pymysql for auth
+
+# ── Google Gemini (LLM generation only) ───────────────────
+google-generativeai==0.8.3       # LLM answer generation only
+
+# ── Local Embeddings (HuggingFace — free, no API needed) ──
+sentence-transformers==3.3.1     # Local embedding model runner
+# torch is installed automatically by sentence-transformers (CPU version)
+
+# ── PDF Processing ─────────────────────────────────────────
+PyMuPDF==1.25.5                  # PDF text extraction (import as fitz) — has Python 3.13 wheels
+reportlab==4.2.5                 # PDF generation for sample data
+
+# ── Data Processing ────────────────────────────────────────
+pandas==2.2.3                    # Python 3.13 wheel available
+numpy==2.1.3                     # Python 3.13 wheel available
+
+# ── Configuration ──────────────────────────────────────────
+python-dotenv==1.0.1             # Load .env files
+
+# ── Utilities ──────────────────────────────────────────────
+python-dateutil==2.9.0           # Date parsing for CSV ingest
+httpx==0.27.2                    # Async HTTP client
